@@ -1,0 +1,530 @@
+@font-face {
+    font-family: 'Sakkal Majalla';
+    src: url('/fonts/majalla.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Sakkal Majalla';
+    src: url('/fonts/majallab.ttf') format('truetype');
+    font-weight: 700 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --badge-primary: #1e3a8a;
+    --badge-accent: #4472c4;
+    --board-outer: #0273FF;
+    --board-inner: #0019D6;
+    --board-text: #4472C4;
+}
+
+.print-controls {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+}
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+.control-group label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.sheet-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+.sheet-wrapper.pdf-exporting {
+    gap: 0 !important;
+}
+.sheet-wrapper.pdf-exporting .paper-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+}
+
+.paper-sheet {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: #fff;
+    padding: 6mm;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+    border-radius: 4px;
+    box-sizing: border-box;
+    page-break-after: always;
+    break-after: page;
+}
+.paper-sheet.paper-a4_landscape {
+    width: 297mm;
+    height: 210mm;
+}
+.paper-sheet.paper-a3 {
+    width: 297mm;
+    height: 420mm;
+    padding: 8.5mm;
+}
+.paper-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+}
+
+/* Door Board Sheet Frame */
+.sheet-frame {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4.5mm;
+    box-sizing: border-box;
+}
+.paper-a3 .sheet-frame {
+    border: 3pt solid var(--board-text);
+    padding: 5.5mm 5mm;
+    gap: 5.5mm;
+}
+.paper-a4_landscape .sheet-frame {
+    justify-content: center;
+    padding: 5mm;
+}
+
+/* Door Board Card (نموذج لوحة) */
+.tpl-word_blue {
+    width: 270mm;
+    max-width: 100%;
+    background: #fff;
+    border: 5px solid var(--board-outer);
+    padding: 2px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.tpl-word_blue .board-inner-border {
+    width: 100%;
+    height: 100%;
+    border: 2.5px solid var(--board-inner);
+    padding: 1px;
+    box-sizing: border-box;
+}
+.tpl-word_blue .inner-frame {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3.5mm;
+    padding: 1.5mm 4.5mm;
+    box-sizing: border-box;
+}
+.tpl-word_blue .strip-text {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    display: flex;
+    align-items: center;
+}
+.tpl-word_blue .board-prof-name {
+    width: 100%;
+    font-family: 'Sakkal Majalla', 'Traditional Arabic', 'Cairo', serif;
+    color: var(--board-text);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: right;
+    white-space: nowrap;
+}
+.tpl-word_blue .strip-qr {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tpl-word_blue .corner-svg {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+}
+.tpl-word_blue .corner-svg.tl { top: 3px; left: 3px; }
+.tpl-word_blue .corner-svg.tr { top: 3px; right: 3px; transform: scaleX(-1); }
+.tpl-word_blue .corner-svg.bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+.tpl-word_blue .corner-svg.br { bottom: 3px; right: 3px; transform: scale(-1, -1); }
+
+/* Door Board Heights & Font Sizes */
+.paper-a3.per-page-1 .tpl-word_blue { height: 150mm; }
+.paper-a3.per-page-2 .tpl-word_blue { height: 135mm; }
+.paper-a3.per-page-3 .tpl-word_blue { height: 120mm; }
+.paper-a3.per-page-4 .tpl-word_blue { height: 93mm; }
+.paper-a3.per-page-5 .tpl-word_blue { height: 73.5mm; }
+.paper-a3.per-page-6 .tpl-word_blue { height: 60.5mm; }
+.paper-a3.per-page-7 .tpl-word_blue { height: 51mm; }
+.paper-a3.per-page-8 .tpl-word_blue { height: 44mm; }
+
+.paper-a4.per-page-1 .tpl-word_blue { height: 115mm; }
+.paper-a4.per-page-2 .tpl-word_blue { height: 100mm; }
+.paper-a4.per-page-3 .tpl-word_blue { height: 88mm; }
+.paper-a4.per-page-4 .tpl-word_blue { height: 67.5mm; }
+.paper-a4.per-page-5 .tpl-word_blue { height: 53mm; }
+.paper-a4.per-page-6 .tpl-word_blue { height: 43.5mm; }
+.paper-a4.per-page-7 .tpl-word_blue { height: 36.5mm; }
+.paper-a4.per-page-8 .tpl-word_blue { height: 31.5mm; }
+.paper-a4_landscape .tpl-word_blue { height: 120mm; width: 270mm; }
+
+.paper-a3.per-page-1 .board-prof-name,
+.paper-a3.per-page-2 .board-prof-name,
+.paper-a3.per-page-3 .board-prof-name { font-size: 92pt; }
+.paper-a3.per-page-4 .board-prof-name { font-size: 82pt; }
+.paper-a3.per-page-5 .board-prof-name { font-size: 68pt; }
+.paper-a3.per-page-6 .board-prof-name { font-size: 58pt; }
+.paper-a3.per-page-7 .board-prof-name { font-size: 48pt; }
+.paper-a3.per-page-8 .board-prof-name { font-size: 42pt; }
+
+.paper-a4.per-page-1 .board-prof-name,
+.paper-a4.per-page-2 .board-prof-name { font-size: 70pt; }
+.paper-a4.per-page-3 .board-prof-name { font-size: 64pt; }
+.paper-a4.per-page-4 .board-prof-name { font-size: 58pt; }
+.paper-a4.per-page-5 .board-prof-name { font-size: 48pt; }
+.paper-a4.per-page-6 .board-prof-name { font-size: 40pt; }
+.paper-a4.per-page-7 .board-prof-name { font-size: 34pt; }
+.paper-a4.per-page-8 .board-prof-name { font-size: 29pt; }
+.paper-a4_landscape .board-prof-name { font-size: 84pt; }
+
+/* Badge Sheet Layout */
+.layout-badge-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 6mm;
+    padding: 8mm;
+}
+
+.qr-card-badge {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--badge-primary);
+    border-radius: 5px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.badge-top-bar {
+    width: 100%;
+    background: var(--badge-primary);
+    color: #fff;
+    padding: 1.2mm 3mm;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge-logos-bar {
+    display: none;
+    width: 100%;
+    height: 10.5mm;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5mm;
+    padding: 0.8mm 3mm;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+.badge-logos-bar.has-logos {
+    display: flex;
+}
+.badge-logo-img {
+    width: 8.5mm;
+    height: 8.5mm;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    padding: 0.5mm;
+    object-fit: contain;
+    box-sizing: border-box;
+    display: block;
+    flex-shrink: 0;
+}
+.tpl-badge_vertical .badge-logos-bar {
+    height: 12mm;
+}
+.tpl-badge_vertical .badge-logo-img {
+    width: 10mm;
+    height: 10mm;
+}
+
+.badge-role-strip {
+    width: 100%;
+    padding: 0.8mm 3mm;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-align: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.color-swatch-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+}
+.color-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.color-swatch:hover {
+    transform: scale(1.1);
+}
+.color-swatch.active {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0f172a;
+}
+
+.badge-title-small {
+    font-family: 'Sakkal Majalla', 'Traditional Arabic', 'Cairo', serif;
+    font-size: 0.82em;
+    font-weight: 400;
+    color: #475569;
+    display: block;
+    line-height: 1.05;
+}
+.badge-name-main {
+    font-family: 'Sakkal Majalla', 'Traditional Arabic', 'Cairo', serif;
+    font-size: 1.28em;
+    font-weight: 700;
+    color: #0f172a;
+    display: block;
+    line-height: 1.1;
+}
+
+.badge-dept {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--badge-primary);
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    padding: 0.4mm 2mm;
+    font-size: 0.66rem;
+    font-weight: 700;
+    max-width: 100%;
+}
+
+.qr-below-label {
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: var(--badge-primary);
+    text-align: center;
+    margin-top: 0.6mm;
+    line-height: 1.1;
+}
+
+.badge-footer-details {
+    width: 100%;
+    background: #f1f5f9;
+    border-top: 1px solid #cbd5e1;
+    color: #1e293b;
+    padding: 0.9mm 2.5mm;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+/* Horizontal Badge Body */
+.tpl-badge_horizontal .badge-body {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5mm;
+    padding: 1.8mm 3mm;
+    text-align: right;
+    min-height: 0;
+}
+.tpl-badge_horizontal .badge-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1mm;
+    min-width: 0;
+}
+.tpl-badge_horizontal .badge-name {
+    font-size: 0.96rem;
+    width: 100%;
+}
+
+/* Vertical Badge Body */
+.tpl-badge_vertical .badge-body {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.8mm;
+    padding: 2mm 2.5mm;
+    text-align: center;
+    min-height: 0;
+}
+.tpl-badge_vertical .badge-name {
+    font-size: 0.92rem;
+    width: 100%;
+}
+
+.qr-missing-box {
+    border: 1.5px dashed #dc2626;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sheet Picker Modal */
+.picker-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 60;
+}
+.picker-backdrop.open { display: flex; }
+.picker-modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 960px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+    overflow: hidden;
+}
+.picker-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+}
+.picker-body {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    padding: 18px 22px;
+    overflow: hidden;
+    flex: 1;
+}
+.picker-col {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    min-height: 360px;
+    max-height: 60vh;
+}
+.picker-col-head {
+    padding: 10px 14px;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.picker-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 6px;
+}
+.picker-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    border-radius: 8px;
+    font-size: 0.88rem;
+}
+.picker-item:hover { background: #f8fafc; }
+.picker-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+    .sheet-wrapper {
+        gap: 0 !important;
+    }
+    .paper-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+}
+
